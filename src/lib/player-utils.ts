@@ -1,4 +1,4 @@
-export function displayBestFoot(bestFoot: 'left' | 'right' | 'both'): string {
+export function displayBestFoot(bestFoot: 'left' | 'right' | 'both' | null): string {
 	switch (bestFoot) {
 		case 'left':
 			return '왼발';

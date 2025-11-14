@@ -7,18 +7,3 @@ export type PlayerAttributes = {
 	physical: number; // PHY (1-99)
 	stamina: number; // STA (1-99)
 };
-
-export type Player = {
-	id: string;
-	ranks: number;
-	name: string;
-	nickname: string;
-	overallRating: number;
-	imageUrl: string;
-	position: string;
-	bestFoot: 'left' | 'right' | 'both';
-	height: number;
-	weight: number;
-	club: string;
-	attributes?: PlayerAttributes; // FIFA-style attributes
-};

@@ -1,17 +1,45 @@
 import type { ColumnDef } from '@tanstack/table-core';
-import type { Player } from '@/types/Player';
-import { displayBestFoot, returnUnknownIfZero } from '@/player-utils';
+import type { PlayerWithClub } from '@lib/types/queries';
+import { displayBestFoot, returnUnknownIfZero } from '@lib/player-utils';
+import { Checkbox } from '$lib/components/ui/checkbox/index.js';
+import { renderComponent } from '$lib/components/ui/data-table/index.js';
+import DetailsButton from './details-button.svelte';
 
-export const columns: ColumnDef<Player>[] = [
+export const columns: ColumnDef<PlayerWithClub>[] = [
 	{
-		accessorKey: 'ranks',
+		id: 'select',
+		header: ({ table }) =>
+			renderComponent(Checkbox, {
+				checked: table.getIsAllPageRowsSelected(),
+				indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
+				onCheckedChange: (value) => table.toggleAllPageRowsSelected(!!value),
+				'aria-label': 'Select all',
+				class:
+					'data-[state=checked]:bg-zinc-300 data-[state=checked]:border-zinc-300 data-[state=checked]:text-zinc-900'
+			}),
+		cell: ({ row }) =>
+			renderComponent(Checkbox, {
+				checked: row.getIsSelected(),
+				onCheckedChange: (value) => row.toggleSelected(!!value),
+				'aria-label': 'Select row',
+				class:
+					'data-[state=checked]:bg-zinc-300 data-[state=checked]:border-zinc-300 data-[state=checked]:text-zinc-900'
+			}),
+		enableSorting: false,
+		enableHiding: false
+	},
+	{
+		id: 'rank',
+		accessorKey: 'rank',
 		header: '순위'
 	},
 	{
+		id: 'name',
 		accessorKey: 'name',
 		header: '이름'
 	},
 	{
+		id: 'overallRating',
 		accessorKey: 'overallRating',
 		header: '총점',
 		cell: ({ row }) => {
@@ -69,7 +97,23 @@ export const columns: ColumnDef<Player>[] = [
 	// },
 
 	{ accessorKey: 'position', header: '포지션' },
-	{ accessorKey: 'club', header: '소속팀' }
+	{
+		accessorKey: 'club',
+		header: '소속팀',
+		cell: ({ row }) => {
+			return row?.original.club?.name ?? '무소속';
+		}
+	},
+	{
+		id: 'details',
+		accessorKey: 'details',
+		header: '상세정보',
+		cell: ({ row }) => {
+			return renderComponent(DetailsButton, {
+				playerId: row.original.id
+			});
+		}
+	}
 
 	// {
 	// 	accessorKey: 'bestFoot',
@@ -79,3 +123,17 @@ export const columns: ColumnDef<Player>[] = [
 	// 	}
 	// }
 ];
+
+const generateColumns = (
+	filterPredicate: (
+		value: ColumnDef<PlayerWithClub>,
+		index: number,
+		array: ColumnDef<PlayerWithClub>[]
+	) => unknown
+): ColumnDef<PlayerWithClub>[] => columns.filter(filterPredicate);
+
+export const columnsWithoutSelect = generateColumns((column) => column.id !== 'select');
+export const columnsWithoutDetails = generateColumns((column) => column.id !== 'details');
+export const columnsWithoutRankAndDetails = generateColumns(
+	(column) => column.id !== 'rank' && column.id !== 'details'
+);

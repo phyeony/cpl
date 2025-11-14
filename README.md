@@ -36,3 +36,9 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+#
+
+npx supabase gen types typescript --project-id "dxywknpvklyhfqpjgzsl" --schema public > database.generated.types.ts
+
+http://localhost:5173/account/signup?code=HLQsBiFCjDRWRnbYQFOL

@@ -1,4 +1,4 @@
-import type { Player } from '@/types/Player';
+import type { Player } from '@lib/types/Player';
 import { players } from '$lib/data/players';
 export async function load() {
 	const clubs: Record<string, Player[]> = {};

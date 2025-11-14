@@ -7,7 +7,7 @@
 	import type { PlayerAttributes } from '$lib/types/Player';
 
 	type Props = {
-		attributes?: PlayerAttributes;
+		attributes: PlayerAttributes | null;
 		description?: string;
 	};
 
@@ -25,13 +25,13 @@
 
 	// Transform player attributes into chart data
 	const chartData = $derived([
-		{ attribute: 'Pace', value: attributes.pace },
-		{ attribute: 'Shooting', value: attributes.shooting },
-		{ attribute: 'Passing', value: attributes.passing },
-		{ attribute: 'Dribbling', value: attributes.dribbling },
-		{ attribute: 'Defending', value: attributes.defending },
-		{ attribute: 'Physical', value: attributes.physical },
-		{ attribute: 'Stamina', value: attributes.stamina }
+		{ attribute: 'Pace', value: attributes?.pace },
+		{ attribute: 'Shooting', value: attributes?.shooting },
+		{ attribute: 'Passing', value: attributes?.passing },
+		{ attribute: 'Dribbling', value: attributes?.dribbling },
+		{ attribute: 'Defending', value: attributes?.defending },
+		{ attribute: 'Physical', value: attributes?.physical },
+		{ attribute: 'Stamina', value: attributes?.stamina }
 	]);
 
 	const chartConfig = {
@@ -111,31 +111,31 @@
 		<div class="grid grid-cols-4 gap-3 text-lg text-white">
 			<div>
 				<span class="font-semibold text-zinc-300">PAC</span>
-				<span class="ml-1">{attributes.pace}</span>
+				<span class="ml-1">{attributes?.pace}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">SHO</span>
-				<span class="ml-1">{attributes.shooting}</span>
+				<span class="ml-1">{attributes?.shooting}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">PAS</span>
-				<span class="ml-1">{attributes.passing}</span>
+				<span class="ml-1">{attributes?.passing}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">DRI</span>
-				<span class="ml-1">{attributes.dribbling}</span>
+				<span class="ml-1">{attributes?.dribbling}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">DEF</span>
-				<span class="ml-1">{attributes.defending}</span>
+				<span class="ml-1">{attributes?.defending}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">PHY</span>
-				<span class="ml-1">{attributes.physical}</span>
+				<span class="ml-1">{attributes?.physical}</span>
 			</div>
 			<div>
 				<span class="font-semibold text-zinc-300">STA</span>
-				<span class="ml-1">{attributes.stamina}</span>
+				<span class="ml-1">{attributes?.stamina}</span>
 			</div>
 		</div>
 	</Card.Footer>

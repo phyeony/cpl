@@ -1,22 +1,37 @@
 <script lang="ts" generics="TData, TValue">
-	import { type ColumnDef, getCoreRowModel } from '@tanstack/table-core';
+	import { type ColumnDef, type RowSelectionState, getCoreRowModel } from '@tanstack/table-core';
 	import { createSvelteTable, FlexRender } from '$lib/components/ui/data-table';
 	import * as Table from '$lib/components/ui/table';
 
 	type DataTableProps<TData, TValue> = {
 		columns: ColumnDef<TData, TValue>[];
 		data: TData[];
-		onRowClick?: (row: TData) => void;
+		onSelect?: (selectedRows: TData[]) => void;
 	};
 
-	let { data, columns, onRowClick }: DataTableProps<TData, TValue> = $props();
+	let { data, columns, onSelect }: DataTableProps<TData, TValue> = $props();
+
+	let rowSelection = $state<RowSelectionState>({});
 
 	const table = createSvelteTable({
 		get data() {
 			return data;
 		},
 		columns,
-		getCoreRowModel: getCoreRowModel()
+		getCoreRowModel: getCoreRowModel(),
+		onRowSelectionChange: (updater) => {
+			if (typeof updater === 'function') {
+				rowSelection = updater(rowSelection);
+			} else {
+				rowSelection = updater;
+			}
+			onSelect?.(table.getFilteredSelectedRowModel().rows.map((row) => row.original));
+		},
+		state: {
+			get rowSelection() {
+				return rowSelection;
+			}
+		}
 	});
 </script>
 
@@ -43,7 +58,6 @@
 				<Table.Row
 					data-state={row.getIsSelected() && 'selected'}
 					class="cursor-pointer border-zinc-700 transition-colors hover:bg-zinc-800/50"
-					onclick={() => onRowClick?.(row.original)}
 				>
 					{#each row.getVisibleCells() as cell (cell.id)}
 						<Table.Cell class="text-zinc-300">
@@ -60,4 +74,9 @@
 			{/each}
 		</Table.Body>
 	</Table.Root>
+
+	<!-- <div class="flex-1 text-sm text-muted-foreground">
+		{table.getFilteredSelectedRowModel().rows.length} of{' '}
+		{table.getFilteredRowModel().rows.length} row(s) selected.
+	</div> -->
 </div>

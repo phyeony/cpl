@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Avatar from '$lib/components/ui/avatar/index.js';
-	let { player, playerImage } = $props();
+	let { player } = $props();
 	console.log('PLAYER IN CARD:', player);
 	let showPlayerImage = false;
 </script>
@@ -27,12 +27,8 @@
 	<!-- {#if showPlayerImage} -->
 	<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
 		<Avatar.Root class="h-40 w-40">
-			{#if playerImage}
-				<enhanced:img
-					src={playerImage}
-					alt={player.name}
-					class="h-40 w-40 rounded-full object-cover"
-				/>
+			{#if player.image_url}
+				<img src={player.image_url} alt={player.name} class="h-40 w-40 rounded-full object-cover" />
 			{:else}
 				<Avatar.Fallback class="bg-zinc-800 text-5xl text-white"
 					>{player.name.charAt(0)}</Avatar.Fallback
